@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market | Investment Log</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/market.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body class="mode-monthly">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html#home" aria-label="Investment Log 홈">
+        <span>Investment Log</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="market.html" style="color:var(--accent)">Market</a>
+        <a href="list.html?type=note">Note</a>
+        <a href="list.html?type=method">Method</a>
+        <a href="simulation.html">Simulation</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container mk">
+    <div class="mk-form">
+      <h1>Market Check</h1>
+      <p class="mk-lead">한국·미국·중국 실물지표 24개, 글로벌 금융시장 8개, 투자자 심리 5개를 채우면 Note의 <b>시장분석</b> 글이 자동으로 만들어집니다. 입력값은 이 브라우저에 자동 저장됩니다.</p>
+      <div id="form"></div>
+    </div>
+    <aside class="mk-out" aria-label="생성된 글">
+      <div class="mk-progress"><span id="count">0/0</span><div class="mk-bar"><i id="bar"></i></div></div>
+      <div class="mk-file"><span>posts/note/</span><input id="slug" aria-label="파일 이름" spellcheck="false" /><span>.md</span></div>
+      <p class="mk-warn" id="warn" hidden></p>
+      <div class="mk-actions">
+        <button class="button primary" id="publish" type="button">GitHub에 글 올리기</button>
+        <button class="button secondary" id="copy" type="button">복사</button>
+        <button class="button secondary" id="download" type="button">.md 저장</button>
+      </div>
+      <p class="mk-status" id="status" role="status"></p>
+      <div class="chips mk-tabs">
+        <button class="chip active" data-view="preview" type="button">미리보기</button>
+        <button class="chip" data-view="md" type="button">Markdown</button>
+      </div>
+      <div class="mk-view post-body" id="preview"></div>
+      <pre class="mk-view" id="md" hidden></pre>
+    </aside>
+  </main>
+  <footer>
+    <div class="container footer-inner"><span>© 2026 INVESTMENT LOG</span><span>Independent research · Not financial advice</span></div>
+  </footer>
+  <script src="assets/market.js"></script>
+</body>
+</html>

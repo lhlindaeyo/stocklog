@@ -17,7 +17,7 @@
         <span>Investment Log</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="quiz.html">Quiz</a>
+        <a href="market.html">Market</a>
         <a href="list.html?type=note">Note</a>
         <a href="list.html?type=method">Method</a>
         <a href="simulation.html">Simulation</a>
@@ -25,7 +25,6 @@
     </div>
   </header>
   <main class="container post">
-    <div class="eyebrow" id="eyebrow"></div>
     <h1 id="title" style="font-size:clamp(2rem,5vw,3rem)"></h1>
     <div class="chips" id="chips-cat"></div>
     <div class="chips" id="chips"></div>
@@ -39,7 +38,6 @@
     const NAMES = { note: 'Note', method: 'Method' };
     const type = new URLSearchParams(location.search).get('type') === 'method' ? 'method' : 'note';
     document.title = NAMES[type] + ' | Investment Log';
-    document.getElementById('eyebrow').textContent = 'All ' + NAMES[type];
     document.getElementById('title').textContent = NAMES[type];
     document.querySelectorAll('.nav-links a').forEach(a => {
       if (a.getAttribute('href') === 'list.html?type=' + type) a.style.color = 'var(--accent)';
