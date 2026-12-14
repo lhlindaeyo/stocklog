@@ -141,3 +141,7 @@
     .nav-links { font-weight: 600; font-size: .95rem; }
     .eyebrow, .tag, .chip, .kw span { font-weight: 700; }
     .journal-item h3, .post h1 { font-family: var(--font-label); font-weight: 700; }
+
+    /* Note·Method 목록: 제목 위치를 Market 탭과 같게 (컨테이너 왼쪽 끝, 위 여백 48px) */
+    .post.list-page { max-width: none; padding: 48px 0 80px; }
+    .post.list-page h1 { margin: 0 0 16px; }
